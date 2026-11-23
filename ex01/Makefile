@@ -1,12 +1,13 @@
 # Program name
-NAME = megaphone
+NAME = phonebook
 
 # Compiler
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 # Sources
-SRC =	 megaphone.cpp
+SRC =	phonebook.cpp\
+		hclass.cpp
 
 # Objects
 OBJ = $(SRC:.cpp=.o)
