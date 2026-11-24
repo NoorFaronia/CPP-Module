@@ -13,16 +13,28 @@ class Contact
         std::string phonenumber;
         std::string darkestsecret;
     public:
-        void setfirstname(std::string name);
+        void setfirstname(const std::string &name);
         std::string getfirstname() const;
-        void setlastname(std::string lastname);
+        void setlastname(const std::string &last);
         std::string getlastname() const;
-        void setnickname(std::string nickname);
+        void setnickname(const std::string &nick);
         std::string getnickname() const;
-        void setphonenumber(std::string phonenumber);
+        void setphonenumber(const std::string &phone);
         std::string getphonenumber() const;
-        void setdarkestsecret(std::string darkestsecret);
+        void setdarkestsecret(const std::string &secret);
         std::string getdarkestsecret() const;
+};
+
+class PhoneBook
+{
+    private:
+        Contact contact[8];
+        int     numofperson;
+        int     puthere;
+    public:
+        void add();
+        void search() const;
+        PhoneBook();
 };
 
 #endif
