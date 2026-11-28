@@ -55,49 +55,75 @@ PhoneBook::PhoneBook()
 
     }
 
+int is_empty(std::string &str)
+{
+    int empty = 0;
+    if (!std::getline(std::cin, str))
+        return (0);
+    for(size_t i = 0; i < str.length(); i++)
+    {
+        if (std::isspace(static_cast<unsigned char>(str[i])))
+            empty = 1;
+        else
+        {
+            empty = 0;
+            return (1);
+        }
+    }
+    while (empty || str.empty())
+    {
+        std::cout << "you entered an empty value, please re-enter it : ";
+        if (!std::getline(std::cin, str))
+            return (0);
+        empty = true;
+        for(size_t i = 0; i < str.length(); i++)
+        {
+            if (!std::isspace(static_cast<unsigned char>(str[i])))
+            {
+                empty = 0;
+                break ;
+            }
+        }
+    }
+    return (1);
+}
+
+
 void PhoneBook::add()
 {
     std::string name;
     std::cout << "first name : ";
-    std::getline(std::cin, name);
-    contact[puthere].setfirstname(name);
+    if (!is_empty(name))
+        return ;
+    
     std::string last;
     std::cout << "last name : ";
-    std::getline(std::cin, last);
-    contact[puthere].setlastname(last);
+    if (!is_empty(last))
+        return ;
+
     std::string nick;
     std::cout << "nick name : ";
-    std::getline(std::cin, nick);
-    contact[puthere].setnickname(nick);
+    if (!is_empty(nick))
+        return ;
+
     std::string number;
     std::cout << "phone number : ";
-    std::getline(std::cin, number);
-    contact[puthere].setphonenumber(number);
+    if (!is_empty(number))
+        return ;
+
     std::string secret;
     std::cout << "darkest secret : ";
-    std::getline(std::cin, secret);
+    if (!is_empty(secret))
+        return ;
+    
+    contact[puthere].setfirstname(name);
+    contact[puthere].setlastname(last);
+    contact[puthere].setnickname(nick);
+    contact[puthere].setphonenumber(number);
     contact[puthere].setdarkestsecret(secret);
 
-    bool iss = true;
-    for(size_t i = 0; name.length(); i++)
-    {
-        if (std::isspace(static_cast<unsigned char>(name[i])))
-            iss = true;
-        else
-        {
-            iss = false;
-            break;
-        }
-    }
-    if (iss == true)
-    {
-        std::cout << "first name cannot be empty: ";
-        std::getline(std::cin, name);
-    }
-    if (name.empty())
-    {
-        std::cout << "first name cannot be empty: ";
-        std::getline(std::cin, name);
-    }
+    puthere = (puthere + 1) % 8;
+    if (numofperson < 8)
+        numofperson++;
 }
 //    if (name.empty() || last.empty() || nick.empty() || number.empty() || secret.empty())
