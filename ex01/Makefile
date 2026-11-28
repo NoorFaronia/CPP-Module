@@ -6,9 +6,9 @@ CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 # Sources
-SRC =	phonebook.cpp\
-		hclass.cpp
-
+SRC =	PhoneBook.cpp\
+		Contact.cpp\
+		main.cpp
 # Objects
 OBJ = $(SRC:.cpp=.o)
 

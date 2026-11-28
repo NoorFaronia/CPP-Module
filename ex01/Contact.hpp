@@ -1,8 +1,11 @@
-#ifndef HCLASS_HPP
-#define HCLASS_HPP
+#ifndef CONTACT_HPP
+#define CONTACT_HPP
 
 #include <iostream>
 #include <string>
+#include <sstream>
+#include <cctype>
+#include <iomanip>
 
 class Contact
 {
@@ -15,26 +18,18 @@ class Contact
     public:
         void setfirstname(const std::string &name);
         std::string getfirstname() const;
+
         void setlastname(const std::string &last);
         std::string getlastname() const;
+
         void setnickname(const std::string &nick);
         std::string getnickname() const;
+
         void setphonenumber(const std::string &phone);
         std::string getphonenumber() const;
+
         void setdarkestsecret(const std::string &secret);
         std::string getdarkestsecret() const;
-};
-
-class PhoneBook
-{
-    private:
-        Contact contact[8];
-        int     numofperson;
-        int     puthere;
-    public:
-        void add();
-        void search() const;
-        PhoneBook();
 };
 
 #endif
