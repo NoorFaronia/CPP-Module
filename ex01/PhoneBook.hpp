@@ -11,7 +11,7 @@ class PhoneBook
         int     puthere;
     public:
         void add();
-        void search() const;
+        void search();
         PhoneBook();
 };
 

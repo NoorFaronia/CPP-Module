@@ -1,46 +1,46 @@
 #include "Contact.hpp"
 
-void Contact::setfirstname(const std::string &name)
+void Contact::setfirstname(std::string name)
 {
     firstname = name;
 }
-std::string Contact::getfirstname() const
+std::string Contact::getfirstname()
 {
     return (firstname);
 }
 
-void Contact::setlastname(const std::string &last)
+void Contact::setlastname(std::string last)
 {
     lastname = last;
 }
-std::string Contact::getlastname() const
+std::string Contact::getlastname()
 {
     return (lastname);
 }
 
-void Contact::setnickname(const std::string &nick)
+void Contact::setnickname(std::string nick)
 {
     nickname = nick;
 }
-std::string Contact::getnickname() const
+std::string Contact::getnickname()
 {
     return (nickname);
 }
 
-void Contact::setphonenumber(const std::string &phone)
+void Contact::setphonenumber(std::string phone)
 {
     phonenumber = phone;
 }
-std::string Contact::getphonenumber() const
+std::string Contact::getphonenumber()
 {
     return (phonenumber);
 }
 
-void Contact::setdarkestsecret(const std::string &secret)
+void Contact::setdarkestsecret(std::string secret)
 {
     darkestsecret = secret;
 }
-std::string Contact::getdarkestsecret() const
+std::string Contact::getdarkestsecret()
 {
     return (darkestsecret);
 }

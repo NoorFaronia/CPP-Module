@@ -92,7 +92,7 @@ std::string is_uper(std::string str)
     return (r);
 }
 
-void PhoneBook::search() const
+void PhoneBook::search()
 {
     if (numofperson == 0)
     {
@@ -134,7 +134,7 @@ void PhoneBook::search() const
     int index;
     if (!(ss >> index) || !ss.eof() || index < 0 || index >= numofperson)
     {
-        std::cout << "this index dosn't exists.\n";
+        std::cout << "this index doesn't exists.\n";
         return ;
     }
 

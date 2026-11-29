@@ -16,20 +16,20 @@ class Contact
         std::string phonenumber;
         std::string darkestsecret;
     public:
-        void setfirstname(const std::string &name);
-        std::string getfirstname() const;
+        void setfirstname(std::string name);
+        std::string getfirstname();
 
-        void setlastname(const std::string &last);
-        std::string getlastname() const;
+        void setlastname(std::string last);
+        std::string getlastname();
 
-        void setnickname(const std::string &nick);
-        std::string getnickname() const;
+        void setnickname(std::string nick);
+        std::string getnickname();
 
-        void setphonenumber(const std::string &phone);
-        std::string getphonenumber() const;
+        void setphonenumber(std::string phone);
+        std::string getphonenumber();
 
-        void setdarkestsecret(const std::string &secret);
-        std::string getdarkestsecret() const;
+        void setdarkestsecret(std::string secret);
+        std::string getdarkestsecret();
 };
 
 #endif
