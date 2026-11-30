@@ -3,9 +3,6 @@
 
 #include <iostream>
 #include <string>
-#include <sstream>
-#include <cctype>
-#include <iomanip>
 
 class Zombie
 {

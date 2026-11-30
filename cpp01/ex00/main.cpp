@@ -3,9 +3,12 @@
 int main()
 {
     Zombie *zombie;
-    randomChump("stackzombie");
-    zombie = newZombie("Heapzombie");
+
+    randomChump("in Stack");
+    
+    zombie = newZombie("in Heap");
     zombie->announce();
     delete zombie;
+    
     return 0;
 }
