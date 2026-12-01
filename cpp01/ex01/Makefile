@@ -10,6 +10,9 @@ SRC =	 main.cpp\
 		 Zombie.cpp\
 		 zombieHorde.cpp
 
+# Header
+HED = Zombie.hpp
+
 # Objects
 OBJ = $(SRC:.cpp=.o)
 
@@ -21,7 +24,7 @@ $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 # Compile .cpp to .o
-%.o: %.cpp
+%.o: %.cpp $(HED)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Clean object files

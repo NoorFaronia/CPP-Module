@@ -11,6 +11,9 @@ SRC =	 main.cpp\
 # Objects
 OBJ = $(SRC:.cpp=.o)
 
+# Header
+HED = 
+
 # Default rule
 all: $(NAME)
 
@@ -19,7 +22,7 @@ $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 # Compile .cpp to .o
-%.o: %.cpp
+%.o: %.cpp $(HED)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Clean object files

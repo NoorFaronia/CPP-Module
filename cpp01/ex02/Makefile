@@ -1,12 +1,12 @@
 # Program name
-NAME = : HI_THIS_IS_BRAIN
+NAME = HI_THIS_IS_BRAIN
 
 # Compiler
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 # Sources
-SRC =	 main.cpp\
+SRC =	 main.cpp
 
 # Objects
 OBJ = $(SRC:.cpp=.o)
