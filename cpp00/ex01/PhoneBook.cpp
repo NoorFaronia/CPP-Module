@@ -8,64 +8,87 @@ PhoneBook::PhoneBook()
 
 int is_empty(std::string &str)
 {
-    int empty = 0;
-    if (!std::getline(std::cin, str))
-        return (0);
     for(size_t i = 0; i < str.length(); i++)
     {
-        if (std::isspace(static_cast<unsigned char>(str[i])))
-            empty = 1;
-        else
-        {
-            empty = 0;
-            return (1);
-        }
-    }
-    while (empty || str.empty())
-    {
-        std::cout << "you entered an empty value, please re-enter it : ";
-        if (!std::getline(std::cin, str))
-            return (0);
-        empty = true;
-        for(size_t i = 0; i < str.length(); i++)
-        {
-            if (!std::isspace(static_cast<unsigned char>(str[i])))
-            {
-                empty = 0;
-                break ;
-            }
-        }
+        if (!std::isspace(static_cast<unsigned char>(str[i])))
+            return 0;
     }
     return (1);
 }
-
-
+int all_num(std::string &number)
+{
+    if (number.empty())
+        return (0);
+    for (size_t i = 0; i < number.length(); i++)
+    {
+        if (!std::isdigit(static_cast<unsigned char>(number[i])))
+            return (0);
+    }
+    return (1);
+}
 void PhoneBook::add()
 {
     std::string name;
     std::cout << "first name : ";
-    if (!is_empty(name))
+    if (!std::getline(std::cin, name))
         return ;
+    while (is_empty(name))
+    {
+        std::cout << "you entered an empty value, please re-enter it : ";
+        if (!std::getline(std::cin, name))
+            return ;
+    }
     
     std::string last;
     std::cout << "last name : ";
-    if (!is_empty(last))
+    if (!std::getline(std::cin, last))
         return ;
+    while (is_empty(last))
+    {
+        std::cout << "you entered an empty value, please re-enter it : ";
+        if (!std::getline(std::cin, last))
+            return ;
+    }
 
     std::string nick;
     std::cout << "nick name : ";
-    if (!is_empty(nick))
+    if (!std::getline(std::cin, nick))
         return ;
+    while (is_empty(nick))
+    {
+        std::cout << "you entered an empty value, please re-enter it : ";
+        if (!std::getline(std::cin, nick))
+            return ;
+    }
 
     std::string number;
     std::cout << "phone number : ";
-    if (!is_empty(number))
+    if (!std::getline(std::cin, number))
         return ;
+    while (is_empty(number))
+    {
+        std::cout << "you entered an empty value, please re-enter it : ";
+        if (!std::getline(std::cin, number))
+            return ;
+    }
+    while (!all_num(number))
+    {
+        std::cout << "you entered an empty value, please re-enter it : \n";
+        if (!std::getline(std::cin, number))
+            return ;
+    }
+    
 
     std::string secret;
     std::cout << "darkest secret : ";
-    if (!is_empty(secret))
+    if (!std::getline(std::cin, secret))
         return ;
+    while (is_empty(secret))
+    {
+        std::cout << "you entered an empty value, please re-enter it : ";
+        if (!std::getline(std::cin, secret))
+            return ;
+    }
     
     contact[puthere].setfirstname(name);
     contact[puthere].setlastname(last);
@@ -78,7 +101,7 @@ void PhoneBook::add()
         numofperson++;
 }
 
-std::string is_uper(std::string str)
+std::string ten(std::string str)
 {
     std::string u;
     char r[11];
@@ -106,33 +129,40 @@ void PhoneBook::search()
         std::cout << std::setw(10) << std::right << i << "|";
         if (contact[i].getfirstname().length() > 10)
         {
-            u = is_uper(contact[i].getfirstname());
+            u = ten(contact[i].getfirstname());
             std::cout << std::setw(10) << std::right << u << "|";
         }
         else
             std::cout << std::setw(10) << std::right << contact[i].getfirstname() << "|";
         if (contact[i].getlastname().length() > 10)
         {
-            u = is_uper(contact[i].getlastname());
+            u = ten(contact[i].getlastname());
             std::cout << std::setw(10) << std::right << u << "|";
         }
         else
             std::cout << std::setw(10) << std::right << contact[i].getlastname() << "|";
         if (contact[i].getnickname().length() > 10)
         {
-            u = is_uper(contact[i].getnickname());
+            u = ten(contact[i].getnickname());
             std::cout << std::setw(10) << std::right << u << "\n";
         }
         else
             std::cout << std::setw(10) << std::right << contact[i].getnickname() << "\n";
     }
+
     std::string s;
     std::cout << "Enter the index number you would like to search for : ";
     if (!std::getline(std::cin, s))
         return ;
-    std::stringstream ss(s);
+    std::stringstream conv(s);
     int index;
-    if (!(ss >> index) || !ss.eof() || index < 0 || index >= numofperson)
+    if (!(conv >> index)) // extraction operator
+    {
+        std::cout << "this index doesn't exists.\n";
+        return ;
+    }
+    conv >> std::ws;
+    if (!conv.eof() || index < 0 || index >= numofperson)
     {
         std::cout << "this index doesn't exists.\n";
         return ;

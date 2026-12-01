@@ -1,7 +1,7 @@
-#include <iostream>
-#include <string>
-#include <cctype>
-#include <cstring>
+#include <iostream> // cout
+#include <string> // std::string
+#include <cctype> // toupper
+#include <cstring> // strlen
 
 int main(int argc, char **argv)
 {

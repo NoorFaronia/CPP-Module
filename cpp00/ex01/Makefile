@@ -9,6 +9,10 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 SRC =	PhoneBook.cpp\
 		Contact.cpp\
 		main.cpp
+
+HED = PhoneBook.hpp\
+		Contact.hpp
+
 # Objects
 OBJ = $(SRC:.cpp=.o)
 
@@ -20,7 +24,7 @@ $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 # Compile .cpp to .o
-%.o: %.cpp
+%.o: %.cpp $(HED)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Clean object files

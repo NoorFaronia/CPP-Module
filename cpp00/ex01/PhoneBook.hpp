@@ -2,6 +2,8 @@
 #define PHONEBOOK_HPP
 
 #include "Contact.hpp"
+#include <sstream> // std::stringstream
+#include <iomanip> // setw, right
 
 class PhoneBook
 {
@@ -12,7 +14,7 @@ class PhoneBook
     public:
         void add();
         void search();
-        PhoneBook();
+        PhoneBook(); // Constructor
 };
 
 #endif

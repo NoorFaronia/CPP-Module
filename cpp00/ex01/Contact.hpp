@@ -1,11 +1,9 @@
+// Header Guards
 #ifndef CONTACT_HPP
 #define CONTACT_HPP
 
-#include <iostream>
-#include <string>
-#include <sstream>
-#include <cctype>
-#include <iomanip>
+#include <iostream> // cout, cin
+#include <string> // std::string
 
 class Contact
 {
@@ -15,7 +13,7 @@ class Contact
         std::string nickname;
         std::string phonenumber;
         std::string darkestsecret;
-    public:
+    public: // Encapsul
         void setfirstname(std::string name);
         std::string getfirstname();
 

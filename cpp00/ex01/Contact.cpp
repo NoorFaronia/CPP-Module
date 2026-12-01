@@ -1,5 +1,6 @@
 #include "Contact.hpp"
 
+// :: : Scope Resolution Operator
 void Contact::setfirstname(std::string name)
 {
     firstname = name;
