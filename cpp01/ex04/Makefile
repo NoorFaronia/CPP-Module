@@ -1,5 +1,5 @@
 # Program name
-NAME = 
+NAME = Sed_is_for_losers
 
 # Compiler
 CXX = c++
