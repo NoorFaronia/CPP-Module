@@ -6,10 +6,7 @@ CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 # Sources
-SRC =	main.cpp\
-
-# Header
-HED = 
+SRC =	main.cpp
 
 # Objects
 OBJ = $(SRC:.cpp=.o)
@@ -22,7 +19,7 @@ $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 # Compile .cpp to .o
-%.o: %.cpp $(HED)
+%.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Clean object files

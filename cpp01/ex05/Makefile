@@ -1,15 +1,16 @@
 # Program name
-NAME = 
+NAME = Harl
 
 # Compiler
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 # Sources
-SRC =	 main.cpp\
+SRC =	main.cpp\
+		Harl.cpp
 
 # Header
-HED = 
+HED = Harl.hpp
 
 # Objects
 OBJ = $(SRC:.cpp=.o)

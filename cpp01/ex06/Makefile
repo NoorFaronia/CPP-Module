@@ -1,18 +1,19 @@
 # Program name
-NAME = 
+NAME = harlFilter
 
 # Compiler
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 # Sources
-SRC =	 main.cpp\
+SRC =	main.cpp\
+		Harl.cpp
+
+# Header
+HED = Harl.hpp
 
 # Objects
 OBJ = $(SRC:.cpp=.o)
-
-# Header
-HED = 
 
 # Default rule
 all: $(NAME)

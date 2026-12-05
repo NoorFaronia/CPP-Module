@@ -3,7 +3,7 @@
 #include <sstream>
 #include <fstream>
 
-int err_msg(std::string str)
+int err_msg(const std::string &str)
 {
     std::cerr << str << std::endl;
     return (1);
@@ -42,7 +42,7 @@ int main(int argc, char **argv)
     std::string fullfile = strfile.str();
 
     std::string res;
-    size_t pos = 0, findpos = 0 ;
+    size_t pos = 0, findpos = 0;
     findpos = fullfile.find(s1, pos);
     while (findpos != std::string::npos)
     {
@@ -54,7 +54,7 @@ int main(int argc, char **argv)
     writingfile << res;
     writingfile.close();
     if (!writingfile)
-        return (err_msg("you cannot write in the file"));
+        return (err_msg("writing to the file failed"));
 
     return (0);
 }
