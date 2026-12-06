@@ -1,5 +1,5 @@
 # Program name
-NAME = 
+NAME = Fixed
 
 # Compiler
 CXX = c++

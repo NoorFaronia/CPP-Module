@@ -2,7 +2,6 @@
 #define FIXED_HPP
 
 #include <iostream>
-#include <string>
 
 class Fixed
 {
@@ -14,7 +13,7 @@ class Fixed
         Fixed(const Fixed &outher);
         Fixed &operator=(const Fixed &outher);
         ~Fixed();
-        int getRawBits( void );
+        int getRawBits( void ) const;
         void setRawBits( int const raw );
 };
 
