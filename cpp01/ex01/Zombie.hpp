@@ -10,10 +10,10 @@ private:
     std::string name;
 public:
     void announce();
-    Zombie(std::string name);
-    ~Zombie();
-    void setzombiename(std::string zombiename);
-    Zombie();
+    Zombie(std::string name); //constructor
+    ~Zombie(); //destructor
+    void setzombiename(std::string zombiename); //setter
+    Zombie(); //default constructor
 };
 
 Zombie* zombieHorde( int N, std::string name );

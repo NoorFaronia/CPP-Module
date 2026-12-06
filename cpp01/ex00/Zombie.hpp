@@ -10,8 +10,8 @@ private:
     std::string name;
 public:
     void announce();
-    Zombie(std::string name);
-    ~Zombie();
+    Zombie(std::string name); //constructor
+    ~Zombie(); //destructor
 };
 
 Zombie* newZombie( std::string name );

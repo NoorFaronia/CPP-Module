@@ -20,6 +20,7 @@ void Zombie::setzombiename(std::string zombiename)
     name = zombiename;
 }
 
+// member initialize list
 Zombie::Zombie():
     name("empty")
     {

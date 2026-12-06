@@ -26,7 +26,7 @@ int main(int argc, char **argv)
     if (!readingfile)
         return (err_msg("you cannot read from the file"));
     readingfile.peek();
-    if(readingfile.bad() || (readingfile.fail() && !readingfile.eof()))
+    if(readingfile.bad() || (readingfile.fail() && !readingfile.eof()))//note
         return (err_msg("reading file failed."));
     readingfile.clear();
 
