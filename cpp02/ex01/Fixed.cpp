@@ -6,18 +6,18 @@ Fixed::Fixed()
     std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::Fixed(const Fixed &outher)
-: RawBits (outher.RawBits)
+Fixed::Fixed(const Fixed &other)
+: RawBits (other.RawBits)
 {
     std::cout << "Copy constructor called" << std::endl;
 }
 
-Fixed &Fixed::operator=(const Fixed &outher)
+Fixed &Fixed::operator=(const Fixed &other)
 {
     std::cout << "Copy assignment operator called" << std::endl;
-    if (this != &outher)
+    if (this != &other)
     {
-        this->RawBits = outher.RawBits;
+        this->RawBits = other.RawBits;
     }
     return (*this);
 }
@@ -39,13 +39,15 @@ void Fixed::setRawBits( int const raw )
 }
 
 Fixed::Fixed(const int val)
+: RawBits(val << fractional_bits)
 {
-    RawBits = val << fractional_bits;
+    std::cout << "Int constructor called" << std::endl;
 }
 
 Fixed::Fixed(const float val)
+: RawBits(static_cast<int>(roundf(val * (1 << fractional_bits))))
 {
-    RawBits = roundf((1 << fractional_bits) * val);
+    std::cout << "Float constructor called" << std::endl;
 }
 
 float Fixed::toFloat( void ) const

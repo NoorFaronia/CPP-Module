@@ -6,18 +6,18 @@ Fixed::Fixed()
     std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::Fixed(const Fixed &outher)
-: RawBits (outher.RawBits)
+Fixed::Fixed(const Fixed &other)
+: RawBits (other.RawBits)
 {
     std::cout << "Copy constructor called" << std::endl;
 }
 
-Fixed &Fixed::operator=(const Fixed &outher)
+Fixed &Fixed::operator=(const Fixed &other)
 {
     std::cout << "Copy assignment operator called" << std::endl;
-    if (this != &outher)
+    if (this != &other)
     {
-        this->RawBits = outher.RawBits;
+        this->RawBits = other.RawBits;
     }
     return (*this);
 }
