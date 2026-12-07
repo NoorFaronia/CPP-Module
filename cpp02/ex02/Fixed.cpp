@@ -39,7 +39,7 @@ void Fixed::setRawBits( int const raw )
 }
 
 Fixed::Fixed(const int val)
-: RawBits(val << fractional_bits)
+: RawBits(val * (1 << fractional_bits))
 {
     std::cout << "Int constructor called" << std::endl;
 }
@@ -57,7 +57,7 @@ float Fixed::toFloat( void ) const
 
 int Fixed::toInt( void ) const
 {
-    return (RawBits >> fractional_bits);
+    return (RawBits / (1 << fractional_bits));
 }
 
 
@@ -120,7 +120,7 @@ Fixed Fixed::operator*(Fixed const &other) const
 Fixed Fixed::operator/(Fixed const &other) const
 {
     Fixed res;
-    res.setRawBits((static_cast<long>(RawBits) << fractional_bits) / other.RawBits);
+    res.setRawBits((static_cast<long>(RawBits) * (1 << fractional_bits)) / other.RawBits);
     return (res);
 }
 
