@@ -6,12 +6,13 @@
 
 class Zombie
 {
-private:
-    std::string name;
-public:
-    void announce();
-    Zombie(std::string name); //constructor
-    ~Zombie(); //destructor
+    private:
+        std::string name;
+    public:
+        void announce();
+        Zombie(); //default constructor
+        ~Zombie(); //destructor
+        void setzombiename(std::string zombiename); //setter
 };
 
 Zombie* newZombie( std::string name );

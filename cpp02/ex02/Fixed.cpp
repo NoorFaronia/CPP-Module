@@ -1,13 +1,13 @@
 #include "Fixed.hpp"
 
 Fixed::Fixed()
-: RawBits (0)
+: rawBits (0)
 {
     std::cout << "Default constructor called" << std::endl;
 }
 
 Fixed::Fixed(const Fixed &other)
-: RawBits (other.RawBits)
+: rawBits (other.rawBits)
 {
     std::cout << "Copy constructor called" << std::endl;
 }
@@ -17,7 +17,7 @@ Fixed &Fixed::operator=(const Fixed &other)
     std::cout << "Copy assignment operator called" << std::endl;
     if (this != &other)
     {
-        this->RawBits = other.RawBits;
+        this->rawBits = other.rawBits;
     }
     return (*this);
 }
@@ -30,34 +30,34 @@ Fixed::~Fixed()
 int Fixed::getRawBits( void ) const
 {
     std::cout << "getRawBits member function called" << std::endl;
-    return (RawBits);
+    return (rawBits);
 }
 
 void Fixed::setRawBits( int const raw )
 {
-    RawBits = raw;
+    rawBits = raw;
 }
 
 Fixed::Fixed(const int val)
-: RawBits(val * (1 << fractional_bits))
+: rawBits(val * (1 << fractional_bits))
 {
     std::cout << "Int constructor called" << std::endl;
 }
 
 Fixed::Fixed(const float val)
-: RawBits(static_cast<int>(roundf(val * (1 << fractional_bits))))
+: rawBits(static_cast<int>(roundf(val * (1 << fractional_bits))))
 {
     std::cout << "Float constructor called" << std::endl;
 }
 
 float Fixed::toFloat( void ) const
 {
-    return (static_cast<float>(RawBits) / (1 << fractional_bits));
+    return (static_cast<float>(rawBits) / (1 << fractional_bits));
 }
 
 int Fixed::toInt( void ) const
 {
-    return (RawBits / (1 << fractional_bits));
+    return (rawBits / (1 << fractional_bits));
 }
 
 
@@ -68,85 +68,85 @@ std::ostream &operator<<(std::ostream &out, const Fixed &fixed)
 
 bool Fixed::operator>(Fixed const &other) const
 {
-    return (RawBits > other.RawBits);
+    return (rawBits > other.rawBits);
 }
 
 bool Fixed::operator<(Fixed const &other) const
 {
-    return (RawBits < other.RawBits);
+    return (rawBits < other.rawBits);
 }
 
 bool Fixed::operator>=(Fixed const &other) const
 {
-    return (RawBits >= other.RawBits);
+    return (rawBits >= other.rawBits);
 }
 
 bool Fixed::operator<=(Fixed const &other) const
 {
-    return (RawBits <= other.RawBits);
+    return (rawBits <= other.rawBits);
 }
 
 bool Fixed::operator==(Fixed const &other) const
 {
-    return (RawBits == other.RawBits);
+    return (rawBits == other.rawBits);
 }
 
 bool Fixed::operator!=(Fixed const &other) const
 {
-    return (RawBits != other.RawBits);
+    return (rawBits != other.rawBits);
 }
 
 Fixed Fixed::operator+(Fixed const &other) const
 {
     Fixed res;
-    res.setRawBits(RawBits + other.RawBits);
+    res.setRawBits(rawBits + other.rawBits);
     return (res);
 }
 
 Fixed Fixed::operator-(Fixed const &other) const
 {
     Fixed res;
-    res.setRawBits(RawBits - other.RawBits);
+    res.setRawBits(rawBits - other.rawBits);
     return (res);
 }
 
 Fixed Fixed::operator*(Fixed const &other) const
 {
     Fixed res;
-    res.setRawBits((static_cast<long>(RawBits) * other.RawBits) / (1 << fractional_bits));
+    res.setRawBits((static_cast<long>(rawBits) * other.rawBits) / (1 << fractional_bits));
     return (res);
 }
 
 Fixed Fixed::operator/(Fixed const &other) const
 {
     Fixed res;
-    res.setRawBits((static_cast<long>(RawBits) * (1 << fractional_bits)) / other.RawBits);
+    res.setRawBits((static_cast<long>(rawBits) * (1 << fractional_bits)) / other.rawBits);
     return (res);
 }
 
 Fixed &Fixed::operator++()
 {
-    ++RawBits;
+    ++rawBits;
     return(*this);
 }
 
 Fixed Fixed::operator++(int)
 {
     Fixed before(*this);
-    ++RawBits;
+    ++rawBits;
     return(before);
 }
 
 Fixed &Fixed::operator--()
 {
-    --RawBits;
+    --rawBits;
     return(*this);
 }
 
 Fixed Fixed::operator--(int)
 {
     Fixed before(*this);
-    --RawBits;
+    --rawBits;
     return(before);
 }
 

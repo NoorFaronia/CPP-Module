@@ -3,6 +3,7 @@
 //Heap : it's not automatically deleted
 Zombie* newZombie( std::string name )
 {
-    Zombie* zombie = new Zombie(name); //Heap
+    Zombie* zombie = new Zombie(); //Heap
+    zombie->setzombiename(name);
     return (zombie);
 }

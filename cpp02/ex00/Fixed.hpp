@@ -6,13 +6,14 @@
 class Fixed
 {
     private:
-        int RawBits;
+        int rawBits;
         static const int  fractional_bits = 8;
     public:
-        Fixed();
-        Fixed(const Fixed &other);
-        Fixed &operator=(const Fixed &other);
-        ~Fixed();
+        // Orthodox Canonical Form (OCF)
+        Fixed(); // default constructor
+        Fixed(const Fixed &other); //copy constructor
+        Fixed &operator=(const Fixed &other); //copy assignment operator
+        ~Fixed(); // destructor
         int getRawBits( void ) const;
         void setRawBits( int const raw );
 };

@@ -7,7 +7,7 @@
 class Fixed
 {
     private:
-        int RawBits;
+        int rawBits;
         static const int  fractional_bits = 8;
     public:
         Fixed();

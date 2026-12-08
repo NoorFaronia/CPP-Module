@@ -4,8 +4,8 @@ int main()
 {
     Zombie *zombie;
     
-    zombie = zombieHorde(5 ,"zombieHorde");
-    for(int i = 0; i < 5; i++)
+    zombie = zombieHorde(10 ,"zombieHorde");
+    for(int i = 0; i < 10; i++)
     {
         zombie[i].announce();
     }
